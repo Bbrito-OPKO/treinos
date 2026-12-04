@@ -30,7 +30,7 @@ const NOMES = [
   'recuarDias', 'PERIODOS', 'intervaloDoPeriodo', 'filtrarPorIntervalo',
   'progressoDeObjetivo', 'estimarPesoParaReps', 'estimativasPorReps',
   'LOJAS_BACKUP', 'juntarBackup',
-  'PLANO_CONFIG_PADRAO', 'arredondarPy', 'escolherMax', 'escolherMin',
+  'PLANO_CONFIG_PADRAO', 'PLANO_CICLO_ATUAL', 'arredondarPy', 'escolherMax', 'escolherMin',
   'gerarPlano', 'validarPlano', 'planoParaSessoes', 'progredirConfig', 'inicioDoCicloSeguinte', 'rodarLifts', 'partesDoCiclo',
   'mapaDoPlano', 'sugerirEmpurrar', 'aplicarEmpurrar', 'cargaDoFeito', 'sugerirCargas',
   'aplicarCarga', 'resultadosMaximos', 'sugerirMaximos', 'aplicarMaximo', 'sugerirEstagnacao', 'sugerirDescarga',
