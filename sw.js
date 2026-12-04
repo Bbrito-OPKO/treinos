@@ -18,7 +18,7 @@
    Os dados do utilizador nao passam por aqui: vivem na IndexedDB do telemovel.
    ======================================================================== */
 
-const CACHE = 'treinos-v4';
+const CACHE = 'treinos-v5';
 
 /* Vai buscar a pagina IGNORANDO a cache do browser.
 

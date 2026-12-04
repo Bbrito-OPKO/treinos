@@ -1760,6 +1760,80 @@ var PLANO_CONFIG_PADRAO = {
   descansosSeg: { top_maximos: 300, lift_foco: 180, composto: 90, isolamento: 60 }
 };
 
+/* O ciclo com que a app arranca quando nao ha plano gravado: o plano em curso
+   (lifts, maximos e cargas do catalogo). O PLANO_CONFIG_PADRAO e o ciclo 1,
+   e continua a ser a base dos testes do gerador. */
+var PLANO_CICLO_ATUAL = (function () {
+  var c = JSON.parse(JSON.stringify(PLANO_CONFIG_PADRAO));
+  c.dataInicio = '2026-11-23';
+  c.criado = '2026-11-22';
+  c.lifts = ['AGACHAMENTO', 'OMBRO', 'MORTO', 'SUPINO'];
+  c.ajustes = {};
+  c.lift = {
+    MORTO: { max: 217.5, inc: 7.5,
+      maximos: [[157.5, 3], [187.5, 2], [217.5, 1], [167.5, 8]],
+      volume_5: [[152.5, 5], [162.5, 5], [172.5, 5], [185, 5]],
+      volume_8: [[140, 8], [152.5, 8], [162.5, 7], [172.5, 6]],
+      leve: [[132.5, 8], [145, 8], [155, 8], [162.5, 8]] },
+    SUPINO: { max: 127.5, inc: 2.5,
+      maximos: [[92.5, 3], [110, 2], [127.5, 1], [97.5, 10]],
+      volume_5: [[90, 5], [97.5, 5], [105, 5], [110, 5]],
+      volume_8: [[85, 8], [92.5, 8], [97.5, 7], [105, 6]],
+      leve: [[77.5, 8], [85, 8], [90, 8], [95, 8]] },
+    AGACHAMENTO: { max: 165, inc: 5,
+      maximos: [[120, 3], [142.5, 2], [165, 1], [125, 8]],
+      volume_5: [[112.5, 5], [122.5, 5], [130, 5], [140, 5]],
+      volume_8: [[105, 8], [112.5, 8], [122.5, 7], [130, 6]],
+      leve: [[100, 8], [107.5, 8], [117.5, 8], [125, 8]] },
+    OMBRO: { max: 65, inc: 2.5,
+      maximos: [[47.5, 3], [55, 2], [65, 1], [45, 10]],
+      volume_5: [[45, 5], [47.5, 5], [52.5, 5], [55, 5]],
+      volume_8: [[42.5, 8], [45, 8], [47.5, 7], [52.5, 6]],
+      leve: [[35, 8], [40, 8], [42.5, 8], [47.5, 8]] }
+  };
+  c.acc = [
+    ['Romanian Deadlift', 'perna', 132.5, 6, 8, 'pesado'],
+    ['Bulgarian', 'perna', 65, 6, 8, 'pesado'],
+    ['Lungees', 'perna', 32.5, 6, 8, 'pesado'],
+    ['Leg Press', 'perna', 110, 6, 8, 'leve'],
+    ['Seated Leg Curl Machine', 'perna', 27.5, 6, 8, 'leve'],
+    ['Leg Curl Machine', 'perna', 27.5, 6, 8, 'leve'],
+    ['Goblet Squat', 'perna', 92.5, 6, 8, 'leve'],
+    ['Smith Squat', 'perna', 105, 6, 8, 'leve'],
+    ['Barbell Front Squat', 'perna', 75, 6, 8, 'pesado'],
+    ['Incline Barbell Bench Press', 'peito', 80, 6, 8, 'pesado'],
+    ['Chest Dips', 'peito', 32.5, 6, 8, 'leve'],
+    ['Incline Dumbbell Bench Press', 'peito', 75, 6, 8, 'leve'],
+    ['Flat Dumbbell Bench Press', 'peito', 90, 6, 8, 'leve'],
+    ['Flat Machine Fly', 'peito', 112.5, 6, 8, 'leve'],
+    ['Flat Dumbbell Fly', 'peito', 47.5, 6, 8, 'leve'],
+    ['Barbell Row', 'costas', 100, 6, 8, 'pesado'],
+    ['Pendlay Row', 'costas', 40, 6, 8, 'pesado'],
+    ['Chin Up', 'costas', 20, 6, 8, 'pesado'],
+    ['Lat Pulldown', 'costas', 120, 6, 8, 'leve'],
+    ['Chin Up Machine', 'costas', 140, 6, 8, 'leve'],
+    ['Seated Cable Row', 'costas', 127.5, 6, 8, 'leve'],
+    ['Dumbbell Row', 'costas', 52.5, 6, 8, 'leve'],
+    ['Lateral Dumbbell Raise', 'ombro', 37.5, 10, 8, 'leve'],
+    ['Lateral Machine Raise', 'ombro', 22.5, 10, 8, 'leve'],
+    ['Rear Delt Machine Fly', 'ombro', 85, 10, 8, 'leve'],
+    ['Rear Delt Dumbbell Raise', 'ombro', 30, 10, 8, 'leve'],
+    ['Barbell Curl', 'biceps', 40, 6, 8, 'leve'],
+    ['Dumbbell Hammer Curl', 'biceps', 47.5, 6, 8, 'leve'],
+    ['Cable Curl', 'biceps', 65, 6, 8, 'leve'],
+    ['Dumbell Skullcrusher', 'triceps', 47.5, 6, 8, 'leve'],
+    ['Bar Push Down', 'triceps', 40, 6, 8, 'leve'],
+    ['Barbell Calf Raise', 'gemeos', 90, 10, 8, 'leve'],
+    ['Seated Calf Raise Machine', 'gemeos', 85, 10, 8, 'leve'],
+    ['Standing Calf Raise Machine', 'gemeos', 125, 10, 8, 'leve'],
+    ['Crunch', 'abs', 0, 30, 40, 'leve'],
+    ['Hanging Leg Raise', 'abs', 0, 20, 30, 'leve'],
+    ['Ab-Wheel Rollout', 'abs', 0, 15, 20, 'leve'],
+    ['Plank', 'abs', 0, 60, 90, 'leve']
+  ];
+  return c;
+})();
+
 /* round() do Python: o ,5 exato vai para o par. */
 function arredondarPy(x) {
   var f = Math.floor(x), d = x - f;
@@ -8483,7 +8557,7 @@ var NOME_MODO = { maximos: 'máximos', volume_8: 'médio', volume_5: 'pesado', l
 function ciclosDoPlano() {
   var c = Estado.definicoes.planoCiclos;
   if (Array.isArray(c) && c.length) return c;
-  return [{ dataInicio: PLANO_CONFIG_PADRAO.dataInicio, cfg: PLANO_CONFIG_PADRAO, gravado: null }];
+  return [{ dataInicio: PLANO_CICLO_ATUAL.dataInicio, cfg: PLANO_CICLO_ATUAL, gravado: null }];
 }
 
 /* O ciclo em que se esta: o ultimo cujo primeiro treino (na data real, depois
