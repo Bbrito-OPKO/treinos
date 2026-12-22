@@ -37,7 +37,8 @@ function montar(comServidor) {
   if (comServidor) fs.writeFileSync(servidor, ENSAIO);
   return { raiz, prog, servidor, porta: path.join(path.dirname(servidor), 'porta.txt') };
 }
-// Corre e espera pelo FIM do processo lancado -> { rc, err }.
+// Corre e espera pelo FIM do processo lancado -> { rc, err, largou }. largou = as saidas fecharam-se tambem: o servidor
+// que ficou vivo nao as herdou.
 function correr(exe, args) {
   return new Promise(function (ok, mau) {
     const p = spawn(exe, args, { windowsHide: true, env: Object.assign({}, process.env, { ARRANQUE_TESTE: 'sim' }) });
@@ -46,7 +47,9 @@ function correr(exe, args) {
     p.stdout.resume();
     const t = setTimeout(function () { p.kill(); mau(new Error('nao saiu ao fim de 20 s')); }, 20000);
     p.on('error', mau);
-    p.on('exit', function (rc) { clearTimeout(t); ok({ rc, err }); });
+    let largou = false;
+    p.on('close', function () { largou = true; });
+    p.on('exit', function (rc) { clearTimeout(t); setTimeout(function () { ok({ rc, err, largou }); }, 1000); });
   });
 }
 async function ler(m, rota) {
@@ -61,7 +64,7 @@ for (const [nome, exe, antes] of [['pelo conhost, como na tarefa', CONHOST, ['--
     let vivo = false;
     try {
       const r = await correr(exe, antes.concat(m.prog));
-      assert.deepEqual([r.rc, r.err], [0, '']);
+      assert.deepEqual([r.rc, r.err, r.largou], [0, '', true]);
       const eu = await ler(m);
       vivo = true;
       await espera(2500);   // tempo para um servidor preso ao conhost cair com ele
