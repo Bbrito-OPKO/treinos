@@ -61,7 +61,7 @@ function correrHermes(prompt) {
       if (acabou) return;
       acabou = true;
       // matar a arvore toda: o hermes.exe lanca um python por baixo
-      execFile('taskkill', ['/PID', String(p.pid), '/T', '/F'], () => {});
+      execFile('taskkill', ['/PID', String(p.pid), '/T', '/F'], { windowsHide: true }, () => {});
       resolve({ erro: 'O Hermes demorou mais de ' + TETO_MS / 1000 + ' s.' });
     }, TETO_MS);
     p.stdout.on('data', (d) => { out += d; });

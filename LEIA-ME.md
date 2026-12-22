@@ -270,7 +270,7 @@ revisão não mexe em nada. Um pedido de cada vez, teto de 240 s e de 30 000
 caracteres. Log em `%LOCALAPPDATA%\TreinosIA\ia_hermes.log`.
 
 Fica de pé pela tarefa `Treinos_IA_Hermes` (de 5 em 5 min corre
-`vostro/arrancar_ia_hermes.vbs`; se já há uma viva, a nova vê a porta ocupada e
+`vostro/arrancar_ia_hermes.js`; se já há uma viva, a nova vê a porta ocupada e
 sai). O caminho no Tailscale criou-se com
 `tailscale serve --bg --set-path /treinos-ia http://127.0.0.1:8813` (no
 PowerShell: o Git Bash estraga o `/treinos-ia`).
