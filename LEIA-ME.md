@@ -55,7 +55,7 @@ O ficheiro `.fitnotesdb` guarda coisas que o CSV deita fora: a ordem das séries
 dentro do treino, os supersets, as marcações de recorde e as pesagens.
 
 ```
-python ferramentas\converter_fitnotes.py "caminho\para\FitNotes.fitnotesdb" -o backup.json
+node C:\Users\BBrito\Projetos\Pessoal\treino\ferramentas\converter_fitnotes.js "caminho\para\FitNotes.fitnotesdb" -o backup.json
 ```
 
 O conversor não toca no ficheiro original — trabalha sobre uma cópia, em modo
@@ -225,7 +225,7 @@ do peso e da cintura, e **as sugestões**, com Aceitar/Ok e Ignorar:
 (`portfir.insa.min-saude.pt` › Composição de Alimentos › Descarregar Excel):
 
 ```
-python ferramentas\converter_insa.py dados-reais\insa_tca.xlsx
+node C:\Users\BBrito\Projetos\Pessoal\treino\ferramentas\converter_insa.js dados-reais\insa_tca.xlsx
 ```
 
 As condições do INSA pedem a fonte visível onde os dados aparecem — está no fim
@@ -298,11 +298,11 @@ verdadeira e o tempo de resposta no iPhone. Nos testes e no browser a resposta f
 | `index.html` | A app toda: estilos, lógica e gráficos, num ficheiro só. |
 | `sw.js` | Service worker — é o que a faz abrir sem rede. |
 | `manifest.json` | Diz ao iPhone como a instalar. |
-| `icon-*.png` | Ícones. Refazem-se com `ferramentas/gerar_icones.py`. |
-| `ferramentas/converter_fitnotes.py` | Converte a base do FitNotes para backup JSON. |
+| `icon-*.png` | Ícones. Refazem-se com `gerar_icones.js`, no Pessoal (`treino/ferramentas`). |
+| `converter_fitnotes.js`, no Pessoal (`treino/ferramentas`) | Converte a base do FitNotes para backup JSON. |
 | `alimentos-insa.json` | Tabela do INSA convertida (só os valores que a Comida usa). |
 | `zxing-browser.min.js` | Leitor de código de barras (MIT). |
-| `ferramentas/converter_insa.py` | Excel do INSA → `alimentos-insa.json`. |
+| `converter_insa.js`, no Pessoal (`treino/ferramentas`) | Excel do INSA → `alimentos-insa.json`. |
 | `ferramentas/provar_migracao.mjs` | Prova, num Chrome a sério e com o backup real, que mudar a versão da base não perde nada. Correr sempre que a versão da IndexedDB subir. |
 | `testes/` | Testes da lógica crítica. |
 
